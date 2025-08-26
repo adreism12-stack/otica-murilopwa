@@ -4,64 +4,77 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ótica Murilo</title>
-    <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#0f172a">
-    <link rel="icon" href="assets/icon-192.png" />
-    <link rel="stylesheet" href="styles.css">
+
+    <!-- Usa seus nomes atuais em português -->
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="manifest" href="manifesto.webmanifest">
+    <link rel="icon" href="ativos/icon-192.png" />
+    <meta name="theme-color" content="#0f172a" />
   </head>
   <body>
-    <header class="container">
-      <img src="assets/logo.png" alt="Logo da Ótica Murilo" class="logo">
-      <h1>Ótica Murilo</h1>
-      <p class="subtitle">Sua visão em primeiro lugar 👓</p>
+    <header style="max-width:960px;margin:0 auto;padding:16px;text-align:center">
+      <img src="ativos/logo.png" alt="Logo da Ótica Murilo" style="height:72px" />
+      <h1 style="margin:8px 0;font-family:system-ui">Ótica Murilo</h1>
+      <p style="color:#334155;margin-top:4px;font-family:system-ui">Sua visão em primeiro lugar 👓</p>
     </header>
 
-    <main class="container">
-      <section class="hero">
-        <img src="assets/banner.jpg" alt="Banner da Ótica Murilo" class="banner">
+    <main style="max-width:960px;margin:0 auto;padding:16px;font-family:system-ui;color:#0f172a">
+      <section style="margin:8px 0">
+        <img src="ativos/banner.jpg" alt="Banner da Ótica Murilo" style="width:100%;height:auto;border-radius:16px" />
       </section>
 
-      <section class="grid">
-        <article class="card">
-          <img src="assets/oculos1.jpg" alt="Óculos 1">
+      <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:16px 0">
+        <article style="background:#fff;border-radius:16px;padding:12px;box-shadow:0 10px 20px rgba(15,23,42,.08)">
+          <img src="ativos/oculos1.jpg" alt="Óculos 1" style="width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:8px" />
           <h3>Óculos de Grau</h3>
           <p>Conforto e estilo para o dia a dia.</p>
         </article>
-        <article class="card">
-          <img src="assets/oculos2.jpg" alt="Óculos 2">
+        <article style="background:#fff;border-radius:16px;padding:12px;box-shadow:0 10px 20px rgba(15,23,42,.08)">
+          <img src="ativos/oculos2.jpg" alt="Óculos 2" style="width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:8px" />
           <h3>Óculos de Sol</h3>
           <p>Proteção UV e design moderno.</p>
         </article>
-        <article class="card">
-          <img src="assets/oculos3.jpg" alt="Óculos 3">
+        <article style="background:#fff;border-radius:16px;padding:12px;box-shadow:0 10px 20px rgba(15,23,42,.08)">
+          <img src="ativos/oculos3.jpg" alt="Óculos 3" style="width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:8px" />
           <h3>Lentes</h3>
           <p>Lentes com tratamento antirreflexo.</p>
         </article>
       </section>
 
-      <section class="cta container">
-        <a class="button" href="https://wa.me/5592993309173" target="_blank" rel="noopener">Falar no WhatsApp</a>
-        <a class="button outline" href="#" id="instalar">Instalar App</a>
+      <section style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:24px 0">
+        <a href="https://wa.me/5592993309173" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;background:#0ea5e9;color:#fff;text-decoration:none;font-weight:600">Falar no WhatsApp</a>
+        <a href="#" id="instalar" style="display:none;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;border:2px solid #0ea5e9;color:#0ea5e9;text-decoration:none;font-weight:600">Instalar App</a>
       </section>
 
-      <section class="container">
+      <section>
         <h2>Endereço & Horários</h2>
         <p>rua 24 de Maio , Centro<br>Seg a Sex: 08:00 às 17:00 | Sáb: 08:00 às 14:00</p>
       </section>
     </main>
 
-    <footer class="container footer">
+    <footer style="max-width:960px;margin:0 auto;padding:16px;text-align:center;color:#475569;font-family:system-ui">
       <small>© <span id="ano"></span> Ótica Murilo. Todos os direitos reservados.</small>
     </footer>
 
     <script>
       document.getElementById('ano').textContent = new Date().getFullYear();
-      if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js')); }
+
+      // registra o service worker se existir
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+      }
+
+      // botão instalar (PWA)
       let promptEvent;
-      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); promptEvent = e;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault(); promptEvent = e;
         const btn = document.getElementById('instalar'); btn.style.display = 'inline-flex';
-        btn.addEventListener('click', async () => { if (promptEvent) { promptEvent.prompt(); await promptEvent.userChoice; promptEvent = null; btn.style.display = 'none'; } });
+        btn.addEventListener('click', async () => {
+          if (promptEvent) { promptEvent.prompt(); await promptEvent.userChoice; promptEvent = null; btn.style.display = 'none'; }
+        });
       });
     </script>
   </body>
 </html>
+
+ 
