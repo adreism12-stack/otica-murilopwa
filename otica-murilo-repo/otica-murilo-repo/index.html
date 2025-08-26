@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ótica Murilo</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" href="assets/icon-192.png" />
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="container">
+      <img src="assets/logo.png" alt="Logo da Ótica Murilo" class="logo">
+      <h1>Ótica Murilo</h1>
+      <p class="subtitle">Sua visão em primeiro lugar 👓</p>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <img src="assets/banner.jpg" alt="Banner da Ótica Murilo" class="banner">
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <img src="assets/oculos1.jpg" alt="Óculos 1">
+          <h3>Óculos de Grau</h3>
+          <p>Conforto e estilo para o dia a dia.</p>
+        </article>
+        <article class="card">
+          <img src="assets/oculos2.jpg" alt="Óculos 2">
+          <h3>Óculos de Sol</h3>
+          <p>Proteção UV e design moderno.</p>
+        </article>
+        <article class="card">
+          <img src="assets/oculos3.jpg" alt="Óculos 3">
+          <h3>Lentes</h3>
+          <p>Lentes com tratamento antirreflexo.</p>
+        </article>
+      </section>
+
+      <section class="cta container">
+        <a class="button" href="https://wa.me/5592993309173" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="button outline" href="#" id="instalar">Instalar App</a>
+      </section>
+
+      <section class="container">
+        <h2>Endereço & Horários</h2>
+        <p>rua 24 de Maio , Centro<br>Seg a Sex: 08:00 às 17:00 | Sáb: 08:00 às 14:00</p>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <small>© <span id="ano"></span> Ótica Murilo. Todos os direitos reservados.</small>
+    </footer>
+
+    <script>
+      document.getElementById('ano').textContent = new Date().getFullYear();
+      if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js')); }
+      let promptEvent;
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); promptEvent = e;
+        const btn = document.getElementById('instalar'); btn.style.display = 'inline-flex';
+        btn.addEventListener('click', async () => { if (promptEvent) { promptEvent.prompt(); await promptEvent.userChoice; promptEvent = null; btn.style.display = 'none'; } });
+      });
+    </script>
+  </body>
+</html>
